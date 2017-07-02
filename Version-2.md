@@ -108,4 +108,16 @@ $ diff -wU 1 example_test.go simhashUTF/example_test.go
 -       // Simhash of ...
 ```
 
+Note that to get a simhash, you just need to do
+
+`hash = simhash.Simhash(simhash.NewWordFeatureSet(d))`
+
+regardless whether is plain English, or UTF, or any other languages. 
+
+### Chinese Handling 
+
+Even with the provided `UnicodeWordFeatureSet` related functions, [the result of similarity checking on Chinese text is very bad](https://github.com/go-dedup/simhash/blob/master/simhashUTF/chinese_test.go#L55-L58). But thanks to version 2's architecture, it is very easy to extend `simhash` to deal with Chinese. 
+
+(To Be Finished). 
+
 
