@@ -20,7 +20,7 @@ The key characteristic of version 1 is that most functions are provided as packa
 
 ## Version 2
 
-Version 2 make use heavily of the Go's interface feature, to make it easy to extend `simhash` across different languages, because when talking about similarity checking, the written language being checking is another import aspect that cannot be avoided. 
+Version 2 makes use heavily of the Go's interface feature, to make it easy to extend `simhash` across different languages, because when talking about similarity checking, the written language being checking is another import aspect that cannot be avoided. 
 
 The goal of version 2 is to have different languages to have a very similar user interface (API). As a comparison, in version 1, to get a simhash for plain English, you do
 
@@ -45,7 +45,7 @@ The key characteristics of version 2 are,
 - most of `simhash` related functions are provided as method(/member) functions of `SimhashBase` type(/class). 
 - and also very importantly, the `UnicodeWordFeatureSet` related functions no longer exist in above diagram. 
 
-Now, where are the `UnicodeWordFeatureSet` related functions? They have been refactored into a different package:
+Now, where are the `UnicodeWordFeatureSet` related functions? They have been refactored into [a different package](https://github.com/go-dedup/simhash/tree/master/simhashUTF):
 
 ![v2utf](http://img.vim-cn.com/c7/e3b1416f9c2eea763e884fac9d590886277e24.png)
 
