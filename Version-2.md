@@ -116,8 +116,38 @@ regardless whether is plain English, or UTF, or any other languages.
 
 ### Chinese Handling 
 
-Even with the provided `UnicodeWordFeatureSet` related functions, [the result of similarity checking on Chinese text is very bad](https://github.com/go-dedup/simhash/blob/master/simhashUTF/chinese_test.go#L55-L58). But thanks to version 2's architecture, it is very easy to extend `simhash` to deal with Chinese. 
+Even with the provided `UnicodeWordFeatureSet` related functions, [the result of similarity checking on Chinese text is very bad](https://github.com/go-dedup/simhash/blob/master/simhashUTF/chinese_test.go#L55-L58). But thanks to version 2's architecture, it is very easy to extend `simhash` to deal with Chinese: 
 
-(To Be Finished). 
+```diff
+$ diff -wU 1 example_test.go simhashCJK/example_test.go
+--- example_test.go     2017-07-02 10:13:25.000000000 -0400
++++ simhashCJK/example_test.go  2017-07-02 23:07:44.000000000 -0400
+@@ -2,3 +2,3 @@
+ 
+-package simhash_test
++package simhashCJK_test
+ 
+@@ -8,2 +8,3 @@
+        "github.com/go-dedup/simhash"
++       "github.com/go-dedup/simhash/simhashCJK"
+ )
+@@ -14,5 +15,9 @@
+        hashes := make([]uint64, len(docs))
+-       sh := simhash.NewSimhash()
++       sh := simhashCJK.NewSimhash()
+        for i, d := range docs {
+-               hashes[i] = sh.GetSimhash(sh.NewWordFeatureSet(d))
++               fs := sh.NewWordFeatureSet(d)
++               // fmt.Printf("%#v\n", fs)
++               // actual := fs.GetFeatures()
++               // fmt.Printf("%#v\n", actual)
++               hashes[i] = sh.GetSimhash(fs)
+                fmt.Printf("Simhash of '%s': %x\n", d, hashes[i])
+@@ -25,9 +30,9 @@
+        // Output:
+-       // Simhash of ...
+```
 
+With above, now the problem has been fix. [Check the result here](https://github.com/go-dedup/simhash/blob/master/simhashCJK/example_test.go#L35-L37). 
 
+NB, in the above diff output, the `hashes[i] = sh.GetSimhash(sh.NewWordFeatureSet(d))` was literately the same. It looks different only because of my debugging attempt. 
